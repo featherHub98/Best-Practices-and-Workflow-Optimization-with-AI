@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Plan</title>
+  <style>
+    :root {
+      --primary-color: #0066cc;
+      --primary-hover: #0052a3;
+      --secondary-color: #6c757d;
+      --secondary-hover: #5a6268;
+      --success-color: #28a745;
+      --price-color: #28a745;
+      --border-color: #eee;
+      --shadow-color: rgba(0, 0, 0, 0.1);
+      --badge-primary: #0066cc;
+      --badge-success: #28a745;
+      --badge-warning: #ffc107;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      width: 300px;
+      background-color: #fff;
+      box-shadow: 0 0 10px var(--shadow-color);
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 10px 0;
+    }
+
+    .card-price {
+      font-size: 18px;
+      color: var(--price-color);
+      margin: 0 0 20px 0;
+    }
+
+    .card-content {
+      margin: 0 0 20px 0;
+    }
+
+    .card-features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .card-features li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-features li:last-child {
+      border-bottom: none;
+    }
+
+    .card-header {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    /* Button Component */
+    .btn {
+      background: var(--primary-color);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn.btn-full {
+      width: 100%;
+    }
+
+    .btn.btn-secondary {
+      background: var(--secondary-color);
+      color: white;
+    }
+
+    .btn.btn-secondary:hover {
+      background: var(--secondary-hover);
+    }
+
+    .btn.btn-outline {
+      background: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+
+    .btn.btn-outline:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    /* Badge Component */
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge.badge-primary {
+      background: var(--badge-primary);
+      color: white;
+    }
+
+    .badge.badge-success {
+      background: var(--badge-success);
+      color: white;
+    }
+
+    .badge.badge-warning {
+      background: var(--badge-warning);
+      color: #000;
+    }
+
+    /* Feature List Component */
+    .feature-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .feature-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="cards-container" id="cardsContainer">
+    <!-- Static card example -->
+    <div class="card">
+      <h2 class="card-title">Basic Plan</h2>
+      <p class="card-price">$9.99 /month</p>
+      
+      <div class="card-content">
+        <ul class="card-features">
+          <li>1 GB Storage</li>
+          <li>Basic Support</li>
+          <li>All Core Features</li>
+        </ul>
+      </div>
+      
+      <button class="btn">Start Trial</button>
+    </div>
+  </div>
+
+  <script>
+    // Button Component
+    function createButton({ text, variant = 'primary', fullWidth = false, onClick = null }) {
+      const button = document.createElement('button');
+      button.className = `btn btn-${variant}`;
+      if (fullWidth) button.classList.add('btn-full');
+      button.textContent = text;
+      
+      if (onClick) {
+        button.addEventListener('click', onClick);
+      }
+      
+      return button;
+    }
+
+    // Badge Component
+    function createBadge({ text, variant = 'primary' }) {
+      const badge = document.createElement('span');
+      badge.className = `badge badge-${variant}`;
+      badge.textContent = text;
+      return badge;
+    }
+
+    // Feature List Component
+    function createFeatureList({ features = [] }) {
+      const list = document.createElement('ul');
+      list.className = 'feature-list';
+      
+      features.forEach(feature => {
+        const li = document.createElement('li');
+        li.textContent = feature;
+        list.appendChild(li);
+      });
+      
+      return list;
+    }
+
+    // Container Component
+    function createContainer({ className = 'container', maxWidth = '1200px' }) {
+      const container = document.createElement('div');
+      container.className = className;
+      container.style.maxWidth = maxWidth;
+      container.style.margin = '0 auto';
+      container.style.padding = '20px';
+      return container;
+    }
+
+    // Reusable Card Component Function
+    function createCard({ title, price, features = [], buttonText = 'Get Started', buttonAction = null, badge = null }) {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      // Card header with title and optional badge
+      const header = document.createElement('div');
+      header.className = 'card-header';
+      
+      const titleEl = document.createElement('h2');
+      titleEl.className = 'card-title';
+      titleEl.textContent = title;
+      
+      header.appendChild(titleEl);
+      if (badge) {
+        const badgeEl = createBadge(badge);
+        badgeEl.style.marginLeft = '10px';
+        header.appendChild(badgeEl);
+      }
+      card.appendChild(header);
+
+      const priceEl = document.createElement('p');
+      priceEl.className = 'card-price';
+      priceEl.textContent = price;
+      card.appendChild(priceEl);
+
+      const contentEl = document.createElement('div');
+      contentEl.className = 'card-content';
+
+      if (features.length > 0) {
+        const featuresList = createFeatureList({ features });
+        featuresList.className = 'card-features';
+        contentEl.appendChild(featuresList);
+      }
+      card.appendChild(contentEl);
+
+      const button = createButton({ 
+        text: buttonText, 
+        fullWidth: true,
+        onClick: buttonAction 
+      });
+      card.appendChild(button);
+
+      return card;
+    }
+
+    // Example: Create cards dynamically
+    const cardsData = [
+      {
+        title: 'Pro Plan',
+        price: '$19.99 /month',
+        features: ['10 GB Storage', 'Priority Support', 'Advanced Features', 'API Access'],
+        buttonText: 'Upgrade Now',
+        badge: { text: 'Popular', variant: 'primary' }
+      },
+      {
+        title: 'Enterprise Plan',
+        price: '$49.99 /month',
+        features: ['Unlimited Storage', '24/7 Support', 'All Features', 'Custom Integrations', 'Dedicated Manager'],
+        buttonText: 'Contact Sales'
+      }
+    ];
+
+    // Add dynamically created cards to the container
+    const container = document.getElementById('cardsContainer');
+    cardsData.forEach(cardData => {
+      const card = createCard(cardData);
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
